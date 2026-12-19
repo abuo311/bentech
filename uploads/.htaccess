@@ -1,0 +1,9 @@
+Options -Indexes
+<FilesMatch "\.(php|phtml|phar)$">
+Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+<FilesMatch "\.svg$">
+Header set Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; img-src data:"
+</FilesMatch>
+</IfModule>
